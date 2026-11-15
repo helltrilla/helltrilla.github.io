@@ -74,12 +74,13 @@ section{padding:72px 0}
 .stop h4 a:after{content:"";position:absolute;inset:0;border-radius:20px}
 .stop:hover{border-color:var(--ink)}
 .stop a.more{position:relative;z-index:1}
-.game-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:14px}
-.game-icon{width:64px;height:64px;border-radius:16px;object-fit:cover;border:1px solid var(--line);flex-shrink:0;background:var(--bg)}
-.game-cover-wrap{position:relative;z-index:1; display:block;margin:16px 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;max-width:520px;background:var(--bg)}
+.game-grid{display:grid;grid-template-columns:1fr 260px;gap:24px;align-items:center}
+.game-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:12px}
+.game-icon{width:56px;height:56px;border-radius:14px;object-fit:cover;border:1px solid var(--line);flex-shrink:0;background:var(--bg)}
+.game-cover-wrap{position:relative;z-index:1;display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;width:100%;background:var(--bg)}
 .game-cover{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
-.game-cover-wrap:hover .game-cover{transform:scale(1.03)}
-.game-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:20px}
+.game-cover-wrap:hover .game-cover{transform:scale(1.04)}
+.game-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:18px}
 .play-btn{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:9px 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;font-size:15px;text-decoration:none;transition:transform .15s,opacity .15s}
 .play-btn:hover{transform:translateY(-2px);opacity:.9}
 .game-actions a.more{margin-top:0}
@@ -92,7 +93,8 @@ section{padding:72px 0}
 .cta a{font:700 clamp(26px,5.5vw,56px)/1.15 var(--d);text-decoration-thickness:4px;text-decoration-color:var(--route);text-underline-offset:8px}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:15px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media(prefers-reduced-motion:reduce){.route.draw{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}.btn:hover,.play-btn:hover,.game-cover-wrap:hover .game-cover{transform:none}}
-@media(max-width:560px){.stops{padding-left:34px}.stop:before{left:-32px}.stop{padding:22px}.game-icon{width:52px;height:52px;border-radius:12px}}
+@media(max-width:720px){.game-grid{grid-template-columns:1fr;gap:16px}}
+@media(max-width:560px){.stops{padding-left:34px}.stop:before{left:-32px}.stop{padding:22px}.game-icon{width:48px;height:48px;border-radius:12px}}
 </style>
 </head>
 <body>
@@ -113,7 +115,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-si
   </svg>
   <p class="role">Flutter-разработчик · Indie Game Dev</p>
   <h1>Создаю мобильные приложения и 3D-игры</h1>
-  <p class="lead">Пишу на Flutter для iOS и Android, а также разрабатываю браузерные 3D-игры на Three.js и WebGL. Работаю с API, картами, геолокацией, AI и современным интерфейсом.</p>
+  <p class="lead">Пишу на Flutter для iOS и Android, а также разрабатываю браузерные 3D-игры на Three.js, WebGL и Blender. Работаю с API, картами, геолокацией, AI и современной графикой.</p>
   <div class="btns">
     <a class="btn main" href="#projects">Мои проекты</a>
     <a class="btn" href="https://github.com/helltrilla">GitHub</a>
@@ -124,14 +126,14 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-si
   <h2>Проекты</h2>
   <div class="filters" role="group" aria-label="Фильтр проектов">
     <button class="on" data-f="all">Все</button>
-    <button data-f="done">Готово</button>
+    <button data-f="done">Приложения</button>
     <button data-f="games">Игры</button>
     <button data-f="dev">В разработке</button>
     <button data-f="plan">В планах</button>
   </div>
 
   <div class="group" data-g="done">
-    <h3 class="gh">Готово <span>2</span></h3>
+    <h3 class="gh">Приложения · Flutter <span>2</span></h3>
     <div class="stops">
       <article class="stop">
         <h4><a href="maps.html">Maps</a> <span class="tag">готов · обновляется</span></h4>
@@ -149,41 +151,138 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-si
   </div>
 
   <div class="group" data-g="games">
-    <h3 class="gh">Игры <span>2</span></h3>
+    <h3 class="gh">Игры · WebGL / Three.js <span>6</span></h3>
     <div class="stops">
       <article class="stop">
-        <div class="game-head">
-          <img class="game-icon" src="https://static.playgama.com/p-img/pg/icon/8afde8c9d6ed4807abd71275c5d2014b?width=218" alt="Coins Table иконка" width="64" height="64" loading="lazy">
+        <div class="game-grid">
           <div>
-            <h4><a href="coins-table.html">Coins Table</a> <span class="tag">релиз · Playgama · ★ 4.1</span></h4>
-            <p>Атмосферный 3D Idle-кликер на Three.js: подбрасывайте коллекционные монеты 7 рангов (от бронзы до бриллианта), нанимайте до 30 миньонов-помощников, открывайте 4 роскошных стола с множителями дохода и выполняйте 20 достижений.</p>
+            <div class="game-head">
+              <img class="game-icon" src="https://static.playgama.com/p-img/pg/icon/8afde8c9d6ed4807abd71275c5d2014b?width=218" alt="Coins Table иконка" width="56" height="56" loading="lazy">
+              <div>
+                <h4><a href="coins-table.html">Coins Table</a> <span class="tag">каталог Playgama · v1.7.5 · ★ 4.1</span></h4>
+                <p>3D Idle-кликер на Three.js: 14 тиров скульптурных монет (до Astral и Celestial), кузница слияния 5-в-1 (Coin Fusion Forge), миньоны и Титаны с молотами, 8 столов и древо Rebirth из 33 талантов.</p>
+              </div>
+            </div>
+            <ul class="chips"><li>Three.js</li><li>Blender</li><li>Playgama Catalog</li><li>14 тиров монет</li><li>Coin Fusion 5-to-1</li><li>33 Rebirth Talents</li></ul>
+            <div class="game-actions">
+              <a class="play-btn" href="https://playgama.com/game/coins-table" target="_blank" rel="noopener noreferrer">▶ Играть на Playgama</a>
+              <a class="more" href="coins-table.html">Читать подробнее</a>
+              <a class="more" href="https://helltrilla.itch.io/coins-table" target="_blank" rel="noopener noreferrer">itch.io ↗</a>
+            </div>
           </div>
-        </div>
-        <a class="game-cover-wrap" href="https://playgama.com/game/coins-table" target="_blank" rel="noopener noreferrer" aria-label="Играть в Coins Table на Playgama">
-          <img class="game-cover" src="https://static.playgama.com/p-img/pg/preview/5f439c2d4fc74bfb83a3400ce2c70fd9?width=1200" alt="Превью игры Coins Table" loading="lazy">
-        </a>
-        <ul class="chips"><li>Three.js</li><li>WebGL</li><li>JavaScript</li><li>Playgama Bridge SDK</li><li>3D Physics</li><li>Idle Clicker</li><li>Leaderboards</li></ul>
-        <div class="game-actions">
-          <a class="play-btn" href="https://playgama.com/game/coins-table" target="_blank" rel="noopener noreferrer">▶ Играть на Playgama</a>
-          <a class="more" href="coins-table.html">Читать подробнее</a>
+          <a class="game-cover-wrap" href="https://playgama.com/game/coins-table" target="_blank" rel="noopener noreferrer" aria-label="Играть в Coins Table">
+            <img class="game-cover" src="https://static.playgama.com/p-img/pg/preview/5f439c2d4fc74bfb83a3400ce2c70fd9?width=1200" alt="Превью Coins Table" loading="lazy">
+          </a>
         </div>
       </article>
 
       <article class="stop">
-        <div class="game-head">
-          <img class="game-icon" src="https://static.playgama.com/p-img/pg/icon/c67a8dc4af2c427c912cb325fbd6056c?width=218" alt="Parking Simulator иконка" width="64" height="64" loading="lazy">
+        <div class="game-grid">
           <div>
-            <h4><a href="parking-simulator.html">Parking Simulator</a> <span class="tag">релиз · v1.0.9 · Playgama</span></h4>
-            <p>3D-головоломка и симулятор разруливания парковки в браузере: 300 уровней + бесконечный режим, кастомные .glb модели авто из Blender, бустеры (Подсказка, Эвакуатор, Отмена хода), скины машин и карт, Auto-Quality 60 FPS.</p>
+            <div class="game-head">
+              <img class="game-icon" src="https://static.playgama.com/p-img/pg/icon/c67a8dc4af2c427c912cb325fbd6056c?width=218" alt="Parking Simulator иконка" width="56" height="56" loading="lazy">
+              <div>
+                <h4><a href="parking-simulator.html">Parking Simulator</a> <span class="tag">релиз · v1.0.30 · Playgama</span></h4>
+                <p>3D-головоломка про трафик: 300 уровней, спецтранспорт Полиции и Скорой с таймером сирены 15с, бесконечный режим Endless Conveyor с проверкой решаемости, Hardcore Speedrun и 5 3D-локаций.</p>
+              </div>
+            </div>
+            <ul class="chips"><li>Three.js</li><li>Blender (.glb)</li><li>300 уровней</li><li>Endless Conveyor</li><li>Hardcore Speedrun</li><li>Leaderboards</li></ul>
+            <div class="game-actions">
+              <a class="play-btn" href="https://playgama.ai/play/6ogffafjtf3ih5" target="_blank" rel="noopener noreferrer">▶ Играть на Playgama</a>
+              <a class="more" href="parking-simulator.html">Читать подробнее</a>
+            </div>
           </div>
+          <a class="game-cover-wrap" href="https://playgama.ai/play/6ogffafjtf3ih5" target="_blank" rel="noopener noreferrer" aria-label="Играть в Parking Simulator">
+            <img class="game-cover" src="https://static.playgama.com/p-img/pg/preview/9639a4b1df864199a9bab06056d98396_og.jpg" alt="Превью Parking Simulator" loading="lazy">
+          </a>
         </div>
-        <a class="game-cover-wrap" href="https://playgama.ai/play/6ogffafjtf3ih5" target="_blank" rel="noopener noreferrer" aria-label="Играть в Parking Simulator на Playgama">
-          <img class="game-cover" src="https://static.playgama.com/p-img/pg/preview/9639a4b1df864199a9bab06056d98396_og.jpg" alt="Превью игры Parking Simulator" loading="lazy">
-        </a>
-        <ul class="chips"><li>Three.js</li><li>WebGL</li><li>Blender (.glb)</li><li>JavaScript</li><li>Playgama Bridge v2</li><li>Web Audio API</li><li>300 уровней</li></ul>
-        <div class="game-actions">
-          <a class="play-btn" href="https://playgama.ai/play/6ogffafjtf3ih5" target="_blank" rel="noopener noreferrer">▶ Играть на Playgama</a>
-          <a class="more" href="parking-simulator.html">Читать подробнее</a>
+      </article>
+
+      <article class="stop">
+        <div class="game-grid">
+          <div>
+            <div class="game-head">
+              <img class="game-icon" src="https://static.playgama.com/p-img/pg/icon/1b242ab2144448bda480ce37324b61bd?width=218" alt="Spectra Drift иконка" width="56" height="56" loading="lazy">
+              <div>
+                <h4><a href="spectra-drift.html">Spectra Drift</a> <span class="tag">релиз · v1.2.0 · Playgama</span></h4>
+                <p>Аркадный 3D дрифт-симулятор: 11 трасс (Tokyo Shuto Wangan, Ebisu Minami, Monaco, Akagi Touge, Санкт-Петербург и др.) с 70+ маршрутами, 17 машин из Blender (T1–T5), обвесы Pro-Drift и пространственный 3D-звук моторов.</p>
+              </div>
+            </div>
+            <ul class="chips"><li>Three.js</li><li>3D Drift Physics</li><li>11 трасс · 70+ маршрутов</li><li>17 авто (Blender)</li><li>Spatial 3D Audio</li><li>Leaderboards</li></ul>
+            <div class="game-actions">
+              <a class="play-btn" href="https://playgama.ai/play/6vog5sxyai5uui" target="_blank" rel="noopener noreferrer">▶ Играть на Playgama</a>
+              <a class="more" href="spectra-drift.html">Читать подробнее</a>
+            </div>
+          </div>
+          <a class="game-cover-wrap" href="https://playgama.ai/play/6vog5sxyai5uui" target="_blank" rel="noopener noreferrer" aria-label="Играть в Spectra Drift">
+            <img class="game-cover" src="https://static.playgama.com/p-img/pg/preview/7d21a6ea4c934899bcb4680e6b2ac0a2_og.jpg" alt="Превью Spectra Drift" loading="lazy">
+          </a>
+        </div>
+      </article>
+
+      <article class="stop">
+        <div class="game-grid">
+          <div>
+            <div class="game-head">
+              <img class="game-icon" src="https://static.playgama.com/p-img/pg/icon/b4eedab519b94bfd9409ea3082e40a9b?width=218" alt="Dune Climber иконка" width="56" height="56" loading="lazy">
+              <div>
+                <h4><a href="dune-climber.html">Dune Climber</a> <span class="tag">релиз · v1.20.2 · Playgama</span></h4>
+                <p>2.5D физическая гонка по бездорожью: 12 машин с пружинной подвеской, 10 этапов (от шоссе до Луны, Марса и Вулкана), покрасочная мастерская, комбо приземлений x2–x5, 20 уровней тюнинга и гонка с Призраком (Ghost).</p>
+              </div>
+            </div>
+            <ul class="chips"><li>2.5D Physics</li><li>12 авто · 10 трасс</li><li>Paint Shop</li><li>Ghost Racing</li><li>6 языков</li><li>Playgama Bridge v2</li></ul>
+            <div class="game-actions">
+              <a class="play-btn" href="https://playgama.ai/play/va4dfaa6a6z2cj" target="_blank" rel="noopener noreferrer">▶ Играть на Playgama</a>
+              <a class="more" href="dune-climber.html">Читать подробнее</a>
+            </div>
+          </div>
+          <a class="game-cover-wrap" href="https://playgama.ai/play/va4dfaa6a6z2cj" target="_blank" rel="noopener noreferrer" aria-label="Играть в Dune Climber">
+            <img class="game-cover" src="https://static.playgama.com/p-img/pg/preview/ec7d8f5f1dd946ec902b968e6211a1bb_og.jpg" alt="Превью Dune Climber" loading="lazy">
+          </a>
+        </div>
+      </article>
+
+      <article class="stop">
+        <div class="game-grid">
+          <div>
+            <div class="game-head">
+              <img class="game-icon" src="https://static.playgama.com/p-img/pg/icon/480742eaca594cd68d5a2447dfa0f6fd?width=218" alt="KAIJU.io иконка" width="56" height="56" loading="lazy">
+              <div>
+                <h4><a href="kaiju-io.html">KAIJU.io: City Rampage</a> <span class="tag">релиз · v1.3.1 · Playgama</span></h4>
+                <p>3D экшен-арена гигантских кайдзю для соло и кооп-комнат (Squad 3–6 игроков): разрушаемый мегаполис, 4 монстра из Blender, метание небоскрёбов в мехов PPC Jaeger, рейд-босс Abyss-Titan и эволюция CAT I–V.</p>
+              </div>
+            </div>
+            <ul class="chips"><li>Three.js</li><li>Multiplayer Squad (3–6P)</li><li>Destructible City</li><li>Blender Models</li><li>Boss Raid</li><li>Leaderboards</li></ul>
+            <div class="game-actions">
+              <a class="play-btn" href="https://playgama.ai/play/ebtm7ex62suewk" target="_blank" rel="noopener noreferrer">▶ Играть на Playgama</a>
+              <a class="more" href="kaiju-io.html">Читать подробнее</a>
+            </div>
+          </div>
+          <a class="game-cover-wrap" href="https://playgama.ai/play/ebtm7ex62suewk" target="_blank" rel="noopener noreferrer" aria-label="Играть в KAIJU.io: City Rampage">
+            <img class="game-cover" src="https://static.playgama.com/p-img/pg/preview/684e0221a71246e797e13c1a28f76f2c_og.jpg" alt="Превью KAIJU.io: City Rampage" loading="lazy">
+          </a>
+        </div>
+      </article>
+
+      <article class="stop">
+        <div class="game-grid">
+          <div>
+            <div class="game-head">
+              <img class="game-icon" src="https://static.playgama.com/p-img/pg/icon/be54f49577ea4f46b7a1d896b55a4395?width=218" alt="MASKBORN иконка" width="56" height="56" loading="lazy">
+              <div>
+                <h4><a href="maskborn.html">MASKBORN: Night Hunt</a> <span class="tag">релиз · Playgama</span></h4>
+                <p>Action-roguelike в духе тёмного аниме и городского фэнтези: живое оружие-органы (Crimson Wings, Veil Tentacles), механика голода и пожирания врагов, 15-этажная башня в 10 главах, синтез экипировки 5-в-1 и 3-фазные боссы.</p>
+              </div>
+            </div>
+            <ul class="chips"><li>Action Roguelike</li><li>10 глав · 15 этажей</li><li>5-of-a-kind Synthesis</li><li>3-Phase Bosses</li><li>Blood Bank Talents</li></ul>
+            <div class="game-actions">
+              <a class="play-btn" href="https://playgama.ai/play/kuboycepzslowy" target="_blank" rel="noopener noreferrer">▶ Играть на Playgama</a>
+              <a class="more" href="maskborn.html">Читать подробнее</a>
+            </div>
+          </div>
+          <a class="game-cover-wrap" href="https://playgama.ai/play/kuboycepzslowy" target="_blank" rel="noopener noreferrer" aria-label="Играть в MASKBORN: Night Hunt">
+            <img class="game-cover" src="https://static.playgama.com/p-img/pg/preview/535cb343091248559d2e6faf7e7bc3cf_og.jpg" alt="Превью MASKBORN: Night Hunt" loading="lazy">
+          </a>
         </div>
       </article>
     </div>

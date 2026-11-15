@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Parking Simulator — 3D-головоломка на Three.js · helltrilla</title>
-<meta name="description" content="Parking Simulator — браузерная 3D-головоломка на Three.js: 300 уровней, бесконечный режим, кастомные .glb модели из Blender, бустеры, скины и Auto-Quality 60 FPS.">
+<meta name="description" content="Parking Simulator v1.0.30 — браузерная 3D-головоломка на Three.js: 300 уровней, спецтранспорт Полиции и Скорой с таймером сирены, режимы Endless Conveyor и Hardcore Speedrun.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Parking Simulator — 3D-головоломка на Three.js">
-<meta property="og:description" content="300 уровней парковочных головоломок, 3D-автомобили из Blender, бустеры и скины локаций. Играть бесплатно в браузере.">
+<meta property="og:description" content="300 уровней парковочных головоломок, сирены Полиции и Скорой, Endless Conveyor Survival и Hardcore Speedrun. Играть бесплатно в браузере.">
 <meta property="og:url" content="https://helltrilla.github.io/parking-simulator.html">
 <meta property="og:image" content="https://static.playgama.com/p-img/pg/preview/9639a4b1df864199a9bab06056d98396_og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -66,12 +66,12 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:28px 0 40px;colo
 <header><a class="logo" href="/">← helltrilla</a><a href="https://playgama.ai/play/6ogffafjtf3ih5" target="_blank" rel="noopener noreferrer">Playgama ↗</a></header>
 
 <main>
-<span class="tag">релиз · v1.0.9 · Playgama</span>
+<span class="tag">релиз · v1.0.30 · Playgama</span>
 <div class="title-row">
   <img class="title-icon" src="https://static.playgama.com/p-img/pg/icon/c67a8dc4af2c427c912cb325fbd6056c?width=218" alt="Parking Simulator иконка" width="76" height="76">
   <h1>Parking Simulator</h1>
 </div>
-<p class="lead">Браузерная 3D-головоломка про выезд с перегруженной парковки: 300 уровней с фоновой подгрузкой, бесконечный процедурный режим, кастомные 3D-модели автомобилей из Blender, тактические бустеры и автоконтроль качества 60 FPS.</p>
+<p class="lead">Браузерная 3D-головоломка про диспетчера перегруженной парковки: 300 уровней до 15×15 клеток, срочные вызовы Полиции и Скорой помощи с мигалками и 15-секундным таймером, бесконечный режим выживания Endless Conveyor с проверкой решаемости каждого спавна и Hardcore Speedrun с таблицами рекордов.</p>
 <div class="btns">
   <a class="btn main" href="https://playgama.ai/play/6ogffafjtf3ih5" target="_blank" rel="noopener noreferrer">▶ Играть на Playgama</a>
   <a class="btn" href="#features">Возможности</a>
@@ -79,8 +79,8 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:28px 0 40px;colo
 <div class="facts">
   <div><b>Платформы</b>PC · iOS · Android (Web)</div>
   <div><b>Движок</b>Three.js · Blender (.glb)</div>
-  <div><b>Уровни</b>300 уровней + Endless</div>
-  <div><b>Версия</b>v1.0.9 · Playgama SDK v2</div>
+  <div><b>Режимы</b>300 уровней · Conveyor · Hardcore</div>
+  <div><b>Аудитория</b>820+ игроков · 1360+ сессий</div>
 </div>
 
 <h2>Превью</h2>
@@ -92,49 +92,49 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:28px 0 40px;colo
   </div>
 </a>
 
-<h2 id="features">Игровые механики и возможности</h2>
+<h2 id="features">Игровые механики и возможности (v1.0.30)</h2>
 <div class="grid">
-  <article class="card"><h3>🚗 300 уровней и Endless-режим</h3><ul>
-    <li>300 спроектированных уровней на сетках от 3×3 до 16×16 клеток</li>
-    <li>Мгновенный старт благодаря инлайну первых уровней и фоновой подгрузке чанков по 30 уровней</li>
-    <li>Процедурный бесконечный режим (Endless Seed) после прохождения основной кампании</li></ul></article>
+  <article class="card"><h3>🚓 Экстренные службы с сиренами</h3><ul>
+    <li>Полицейские крузеры и кареты Скорой помощи с проблесковыми маячками и сиренами</li>
+    <li>Строгий 15-секундный обратный отсчёт: расчистите путь спецтранспорту до истечения таймера ради бонусных монет</li>
+    <li>Кастомные 3D-модели седанов, хэтчбеков, купе, внедорожников, фургонов и городских автобусов</li></ul></article>
 
-  <article class="card"><h3>🎮 3D-сцена и эффекты</h3><ul>
-    <li>Кастомные 3D-модели машин и препятствий в формате <code>.glb</code> из Blender</li>
-    <li>Интерактивная орбитальная камера с зумом и автоподстройкой под размер парковки</li>
-    <li>Эффекты старта с дымом из-под колёс, искры и тряска камеры при столкновении, праздничное конфетти</li></ul></article>
+  <article class="card"><h3>♾️ Режим Endless Conveyor Survival</h3><ul>
+    <li>Новые автомобили непрерывно заезжают на парковку с периметральных дорог с растущей скоростью</li>
+    <li>Каждый новый спавн проверяется алгоритмом-солвером (Solver Deadlock Check), исключающим безвыходные тупики</li>
+    <li>Глобальный лидерборд времени выживания в режиме конвейера</li></ul></article>
 
-  <article class="card"><h3>🛠️ Бустеры и режимы игры</h3><ul>
-    <li>Классические уровни, уровни с лимитом ходов и уровни на время с системой сердечек</li>
-    <li>Три тактических бустера: Подсказка (Hint), Эвакуатор любой машины (Tow) и Отмена хода (Undo)</li>
-    <li>Бонус за серию быстрых выездов подряд (Streak Bonus)</li></ul></article>
+  <article class="card"><h3>⚡ Режим Hardcore Speedrun</h3><ul>
+    <li>Огромные парковочные сетки, всего 1 сердечко жизни (без права на ошибку) и жёсткий таймер</li>
+    <li>Индивидуальные таблицы рекордов (Speedrun Leaderboards) для каждого уровня</li>
+    <li>Три тактических бустера: Подсказка (Hint), Эвакуатор (Tow) и Отмена хода (Undo)</li></ul></article>
 
-  <article class="card"><h3>🎨 Скины машин и локаций</h3><ul>
-    <li>Магазин цветовых палитр и скинов для автопарка</li>
-    <li>Смена окружения карты (городские и тематические локации)</li>
-    <li>Ежедневные награды (Daily Rewards) и система внутриигровых достижений</li></ul></article>
+  <article class="card"><h3>🌍 5 трёхмерных локаций и гараж</h3><ul>
+    <li>5 тем окружения: City Downtown, Sunny Beach, Neon Metropolis, Snowy Winter и Canyon Highway</li>
+    <li>Кастомные наборы покраски кузова в гараже</li>
+    <li>Интерактивная орбитальная 3D-камера с зумом и эффектами дыма, искр и конфетти</li></ul></article>
 
   <article class="card"><h3>⚙️ Auto-Quality 60 FPS & WebGL Resilience</h3><ul>
-    <li>Динамическое масштабирование DPR при просадках FPS с защитой во время компиляции шейдеров</li>
-    <li>Строгий бюджет рендера (до 150 draw calls и 150k треугольников)</li>
-    <li>Полное восстановление сцены при потере и возврате WebGL-контекста</li></ul></article>
+    <li>Сверхкомпактный архив (753 КБ, загрузка сцены за 1.2 секунды)</li>
+    <li>Динамическое масштабирование DPR при просадках FPS и защита во время компиляции шейдеров</li>
+    <li>Полное восстановление 3D-сцены при потере и возврате WebGL-контекста</li></ul></article>
 
-  <article class="card"><h3>🔊 Звук, Haptics и Playgama SDK v2</h3><ul>
-    <li>Единый контроллер жизненного цикла паузы и звука при сворачивании вкладки или рекламе</li>
+  <article class="card"><h3>🔊 Звук, Haptics и Playgama SDK v2.4.1</h3><ul>
+    <li>Единый контроллер жизненного цикла паузы и звука при сворачивании вкладки или показе рекламы</li>
     <li>Тактильная виброотдача (Navigator Vibrate API) при старте и столкновениях</li>
-    <li>Дебаунс-сохранения прогресса и настроек с поддержкой миграции схем</li></ul></article>
+    <li>Ежедневные награды и система внутриигровых достижений</li></ul></article>
 </div>
 
 <h2>Архитектура</h2>
-<p class="n" style="margin-bottom:20px">Модульная архитектура на чистом JavaScript (ES Modules) без тяжёлых фреймворков — с конечным автоматом экранов (FSM), изолированной игровой логикой и отдельным рендер-слоем Three.js.</p>
+<p class="n" style="margin-bottom:20px">Модульная архитектура на чистом JavaScript (ES Modules) без сторонних UI-фреймворков — с конечным автоматом экранов (FSM), солвером расстановки машин и изолированным рендер-слоем Three.js.</p>
 <pre>src/
 ├── config/              # game-config.js (параметры, экономика) и чанки 300 уровней
 ├── core/                # Игровой цикл (loop.js), конечный автомат (fsm.js), логгер
-├── game/                # Сессия уровня, физика движения авто, проверка коллизий, Undo/Hint
-├── meta/                # Экономика, магазин скинов машин и карт, дейлики, достижения
-├── platform/            # Обёртка Playgama Bridge v2, сохранения, реклама, lifecycle
-├── render/              # Three.js рендерер, камера, фабрика .glb авто, эффекты, Auto-Quality
-├── audio/               # Аудио-контроллер музыки и звуковых эффектов
+├── game/                # Сессия уровня, конвейер со спавн-солвером, сирены, коллизии
+├── meta/                # Экономика, магазин скинов авто и 5 локаций, дейлики, достижения
+├── platform/            # Обёртка Playgama Bridge v2.4, лидерборды, сохранения, lifecycle
+├── render/              # Three.js рендерер, орбитальная камера, фабрика .glb авто, эффекты
+├── audio/               # Аудио-контроллер музыки, гудков и сирен
 └── ui/                  # Реактивный DOM-интерфейс поверх WebGL-канваса</pre>
 
 <h2>Стек</h2>
@@ -143,10 +143,10 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:28px 0 40px;colo
   <li>WebGL</li>
   <li>JavaScript (ES Modules)</li>
   <li>Blender (.glb)</li>
-  <li>Playgama Bridge SDK v2</li>
+  <li>Playgama Bridge SDK v2.4</li>
+  <li>Deadlock Solver</li>
   <li>Web Audio API</li>
-  <li>Finite State Machine</li>
-  <li>Auto-Quality DPR</li>
+  <li>Auto-Quality 60 FPS</li>
 </ul>
 </main>
 
