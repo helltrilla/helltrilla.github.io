@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Helltrilla — Flutter Developer</title>
-<meta name="description" content="Helltrilla — портфолио Flutter-разработчика">
+<title>Helltrilla — Flutter Developer &amp; Indie Game Dev</title>
+<meta name="description" content="Helltrilla — Flutter-разработчик и автор 3D-игр. Флагман: Monster Truck Freestyle (#1 Monster Truck на Playgama, релизы на YouTube Playables и Xiaomi).">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="helltrilla">
-<meta property="og:title" content="helltrilla — Flutter-разработчик">
-<meta property="og:description" content="Мобильные приложения для iOS и Android. Проекты, стек и контакты.">
+<meta property="og:title" content="helltrilla — Flutter-разработчик и Indie Game Dev">
+<meta property="og:description" content="Мобильные приложения на Flutter и браузерные 3D-игры. Monster Truck Freestyle: #1 в Monster Truck на Playgama, YouTube Playables и Xiaomi.">
 <meta property="og:url" content="https://helltrilla.github.io/">
 <meta property="og:image" content="https://helltrilla.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -37,7 +37,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:24p
 header a{text-decoration:none}
 .logo{font:700 18px var(--d)}
 .logo i{color:var(--route);font-style:normal}
-.hero{position:relative;padding:56px 0 96px}
+.hero{position:relative;padding:40px 0 80px}
 .hero svg.map{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .contour{fill:none;stroke:var(--line);stroke-width:1.2}
 .route{fill:none;stroke:var(--route);stroke-width:4;stroke-linecap:round;stroke-dasharray:6 12;}
@@ -45,13 +45,38 @@ header a{text-decoration:none}
 @keyframes go{to{stroke-dashoffset:0}}
 .pin{fill:var(--route)}
 .hero>*:not(svg){position:relative}
-.role{font-weight:500;color:var(--mute);margin-bottom:20px}
-h1{font:700 clamp(34px,7vw,68px)/1.08 var(--d);letter-spacing:-.02em;max-width:14em}
-.lead{max-width:34em;margin:28px 0 36px;color:var(--mute);font-size:19px}
+.hero-grid{display:grid;grid-template-columns:1fr 376px;gap:36px;align-items:center}
+.role{font-weight:500;color:var(--mute);margin-bottom:18px}
+h1{font:700 clamp(30px,4.8vw,50px)/1.1 var(--d);letter-spacing:-.02em;max-width:13em}
+.lead{max-width:30em;margin:22px 0 30px;color:var(--mute);font-size:18px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:14px 24px;border-radius:999px;font-weight:500;text-decoration:none;border:2px solid var(--ink);transition:transform .15s}
+.btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:500;text-decoration:none;border:2px solid var(--ink);transition:transform .15s}
 .btn.main{background:var(--ink);color:var(--bg)}
 .btn:hover{transform:translateY(-2px)}
+.spot{position:relative;z-index:2;background:var(--card);border:1.5px solid var(--ink);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.spot-kicker{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:500}
+.spot-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;font-size:12px}
+.spot-meta{color:var(--mute);font-size:12px}
+.spot-cover{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:var(--bg)}
+.spot-cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+.spot-cover:hover img{transform:scale(1.04)}
+.spot-head{display:flex;gap:12px;align-items:center}
+.spot-head img{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);object-fit:cover;flex-shrink:0;background:var(--bg)}
+.spot-head h2{font:700 18px/1.15 var(--d);margin:0}
+.spot-head h2 a{text-decoration:none}
+.spot-head h2 a:hover{text-decoration:underline;text-underline-offset:4px}
+.spot-head span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.spot-desc{font-size:14px;line-height:1.45;color:var(--mute)}
+.rank-strip{display:flex;flex-wrap:wrap;gap:6px}
+.rank-strip a{position:relative;z-index:1;text-decoration:none;font-size:12px;font-weight:500;padding:3px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);transition:border-color .15s}
+.rank-strip a:hover{border-color:var(--ink)}
+.rank-strip a.r1{border-color:var(--ink);font-weight:700}
+.spot-links{display:flex;flex-wrap:wrap;gap:8px;padding-top:2px}
+.plat-btn{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--ink);font-weight:500;font-size:13px;text-decoration:none;background:var(--bg);color:var(--ink);transition:transform .15s,opacity .15s}
+.plat-btn.primary{background:var(--ink);color:var(--bg)}
+.plat-btn:hover{transform:translateY(-2px);opacity:.9}
+.spot-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding-top:4px;border-top:1px solid var(--line);color:var(--mute)}
+.spot-foot a{font-weight:500;color:var(--ink);white-space:nowrap}
 h2{font:700 clamp(24px,4vw,36px)/1.2 var(--d);margin-bottom:40px}
 section{padding:72px 0}
 .stops{position:relative;padding-left:44px}
@@ -59,12 +84,15 @@ section{padding:72px 0}
 .stop{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;margin-bottom:24px}
 .stop:before{content:"";position:absolute;left:-42px;top:34px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:4px solid var(--route)}
 .stop.plan:before{border-color:var(--line)}
+.stop.featured{border-color:var(--ink)}
 .stop h4{font:700 22px var(--d);margin-bottom:10px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .tag{font:500 13px var(--b);padding:3px 12px;border-radius:999px;border:1px solid currentColor;color:var(--ok)}
 .plan .tag{color:var(--mute)}
 .stop p{color:var(--mute);max-width:40em}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
 .chips li{font-size:14px;font-weight:500;padding:5px 14px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.chips li a{text-decoration:none;position:relative;z-index:1}
+.chips li a:hover{text-decoration:underline;text-underline-offset:3px}
 .stop a.more{display:inline-block;margin-top:18px;font-weight:500}
 .stack .chips li{font-size:16px;padding:9px 18px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:-16px 0 36px}
@@ -80,7 +108,7 @@ section{padding:72px 0}
 .game-cover-wrap{position:relative;z-index:1;display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;width:100%;background:var(--bg)}
 .game-cover{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
 .game-cover-wrap:hover .game-cover{transform:scale(1.04)}
-.game-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.game-actions{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;margin-top:18px}
 .play-btn{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:9px 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;font-size:15px;text-decoration:none;transition:transform .15s,opacity .15s}
 .play-btn:hover{transform:translateY(-2px);opacity:.9}
 .game-actions a.more{margin-top:0}
@@ -92,9 +120,10 @@ section{padding:72px 0}
 .cta{padding:72px 0 96px}
 .cta a{font:700 clamp(26px,5.5vw,56px)/1.15 var(--d);text-decoration-thickness:4px;text-decoration-color:var(--route);text-underline-offset:8px}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:15px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-@media(prefers-reduced-motion:reduce){.route.draw{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}.btn:hover,.play-btn:hover,.game-cover-wrap:hover .game-cover{transform:none}}
+@media(prefers-reduced-motion:reduce){.route.draw{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}.btn:hover,.play-btn:hover,.plat-btn:hover,.game-cover-wrap:hover .game-cover,.spot-cover:hover img{transform:none}}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:28px}.hero{padding:28px 0 60px}.spot{max-width:440px}}
 @media(max-width:720px){.game-grid{grid-template-columns:1fr;gap:16px}}
-@media(max-width:560px){.stops{padding-left:34px}.stop:before{left:-32px}.stop{padding:22px}.game-icon{width:48px;height:48px;border-radius:12px}}
+@media(max-width:560px){.stops{padding-left:34px}.stop:before{left:-32px}.stop{padding:22px}.game-icon{width:48px;height:48px;border-radius:12px}.spot{padding:16px}}
 </style>
 </head>
 <body>
@@ -113,12 +142,49 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-si
     <path class="route draw" d="M560 470C600 380 520 330 640 290s180 40 220-60 0-110 40-150"/>
     <circle class="pin" cx="560" cy="470" r="9"/><circle class="pin" cx="900" cy="80" r="9"/>
   </svg>
-  <p class="role">Flutter-разработчик · Indie Game Dev</p>
-  <h1>Создаю мобильные приложения и 3D-игры</h1>
-  <p class="lead">Пишу на Flutter для iOS и Android, а также разрабатываю браузерные 3D-игры на Three.js, WebGL и Blender. Работаю с API, картами, геолокацией, AI и современной графикой.</p>
-  <div class="btns">
-    <a class="btn main" href="#projects">Мои проекты</a>
-    <a class="btn" href="https://github.com/helltrilla">GitHub</a>
+  <div class="hero-grid">
+    <div>
+      <p class="role">Flutter-разработчик · Indie Game Dev</p>
+      <h1>Создаю мобильные приложения и 3D-игры</h1>
+      <p class="lead">Пишу на Flutter для iOS и Android, а также разрабатываю браузерные 3D-игры на Three.js, WebGL и Blender. Работаю с API, картами, геолокацией, AI и современной графикой.</p>
+      <div class="btns">
+        <a class="btn main" href="#projects">Мои проекты</a>
+        <a class="btn" href="https://github.com/helltrilla">GitHub</a>
+      </div>
+    </div>
+
+    <aside class="spot" aria-label="Флагманская игра">
+      <div class="spot-kicker">
+        <span class="spot-badge">● НОВЫЙ РЕЛИЗ · 3 ПЛОЩАДКИ</span>
+        <span class="spot-meta">v1.7.0 · ★ 4.1</span>
+      </div>
+      <a class="spot-cover" href="https://playgama.com/game/monster-truck-freestyle" target="_blank" rel="noopener noreferrer" aria-label="Играть в Monster Truck Freestyle на Playgama">
+        <img src="https://static.playgama.com/p-img/pg/preview/53ac944083114d70b905f6da36d41174_og.jpg" alt="Monster Truck Freestyle" width="1200" height="630" fetchpriority="high">
+      </a>
+      <div class="spot-head">
+        <img src="https://static.playgama.com/p-img/pg/icon/b6e0a590937046a6b963fbb969db6cc1?width=218" alt="Иконка Monster Truck Freestyle" width="46" height="46">
+        <div>
+          <h2><a href="monster-truck-freestyle.html">Monster Truck Freestyle</a></h2>
+          <span>11 V8-траков · 7 режимов · 3 зимние арены</span>
+        </div>
+      </div>
+      <div class="rank-strip" aria-label="Позиции в рейтинге Playgama">
+        <a class="r1" href="https://playgama.com/category/monster-truck" target="_blank" rel="noopener noreferrer">#1 Monster Truck</a>
+        <a href="https://playgama.com/tag/crush-games" target="_blank" rel="noopener noreferrer">#5 Crush</a>
+        <a href="https://playgama.com/tag/car-tuning-games" target="_blank" rel="noopener noreferrer">#12 Car Tuning</a>
+        <a href="https://playgama.com/category/driving" target="_blank" rel="noopener noreferrer">#13 Driving</a>
+        <a href="https://playgama.com/category/racing" target="_blank" rel="noopener noreferrer">#29 Racing</a>
+      </div>
+      <div class="spot-links">
+        <a class="plat-btn primary" href="https://playgama.com/game/monster-truck-freestyle" target="_blank" rel="noopener noreferrer">▶ Playgama</a>
+        <a class="plat-btn" href="https://www.youtube.com/playables/Ugkx3292T56U1dz7rqZTzEPIC31rNsNUcnx5" target="_blank" rel="noopener noreferrer">YouTube Playables ↗</a>
+        <a class="plat-btn" href="https://playgama.littleyardgames.com/Monster_Truck_Freestyle" target="_blank" rel="noopener noreferrer">Xiaomi / LY ↗</a>
+      </div>
+      <div class="spot-foot">
+        <span>13.4K+ запусков · 12.5K+ игроков</span>
+        <a href="monster-truck-freestyle.html">Подробнее →</a>
+      </div>
+    </aside>
   </div>
 </div>
 
@@ -126,206 +192,53 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-si
   <h2>Проекты</h2>
   <div class="filters" role="group" aria-label="Фильтр проектов">
     <button class="on" data-f="all">Все</button>
-    <button data-f="done">Приложения</button>
     <button data-f="games">Игры</button>
-    <button data-f="dev">В разработке</button>
-    <button data-f="plan">В планах</button>
+    <button data-f="done">Приложения</button>
+  </div>
+
+  <div class="group" data-g="games">
+    <h3 class="gh">Игры · WebGL / Three.js <span>1</span></h3>
+    <div class="stops">
+      <article class="stop featured">
+        <div class="game-grid">
+          <div>
+            <div class="game-head">
+              <img class="game-icon" src="https://static.playgama.com/p-img/pg/icon/b6e0a590937046a6b963fbb969db6cc1?width=218" alt="Monster Truck Freestyle иконка" width="56" height="56" loading="lazy">
+              <div>
+                <h4><a href="monster-truck-freestyle.html">Monster Truck Freestyle</a> <span class="tag">#1 Monster Truck · v1.7.0 · ★ 4.1</span></h4>
+                <p>3D-симулятор стадионных шоу монстр-траков (Winter Finals): 11 V8-траков (1 550–1 930 л.с.), реальная снежная колея на 3 аренах (200м+), 7 режимов, 15 контрактов, Pro Shop и 4-рычажная подвеска. 13.4K+ запусков · 12.5K+ игроков.</p>
+              </div>
+            </div>
+            <ul class="chips"><li><a href="https://playgama.com/category/monster-truck" target="_blank" rel="noopener noreferrer">#1 Monster Truck</a></li><li><a href="https://playgama.com/tag/crush-games" target="_blank" rel="noopener noreferrer">#5 Crush</a></li><li><a href="https://playgama.com/tag/car-tuning-games" target="_blank" rel="noopener noreferrer">#12 Car Tuning</a></li><li><a href="https://playgama.com/category/driving" target="_blank" rel="noopener noreferrer">#13 Driving</a></li><li><a href="https://playgama.com/category/racing" target="_blank" rel="noopener noreferrer">#29 Racing</a></li><li><a href="https://playgama.com/category/arcade" target="_blank" rel="noopener noreferrer">#35 Arcade</a></li></ul>
+            <div class="game-actions">
+              <a class="play-btn" href="https://playgama.com/game/monster-truck-freestyle" target="_blank" rel="noopener noreferrer">▶ Playgama</a>
+              <a class="plat-btn" href="https://www.youtube.com/playables/Ugkx3292T56U1dz7rqZTzEPIC31rNsNUcnx5" target="_blank" rel="noopener noreferrer">YouTube Playables ↗</a>
+              <a class="plat-btn" href="https://playgama.littleyardgames.com/Monster_Truck_Freestyle" target="_blank" rel="noopener noreferrer">Xiaomi / LY ↗</a>
+              <a class="more" href="monster-truck-freestyle.html">Читать подробнее</a>
+            </div>
+          </div>
+          <a class="game-cover-wrap" href="https://playgama.com/game/monster-truck-freestyle" target="_blank" rel="noopener noreferrer" aria-label="Играть в Monster Truck Freestyle">
+            <img class="game-cover" src="https://static.playgama.com/p-img/pg/preview/53ac944083114d70b905f6da36d41174_og.jpg" alt="Превью Monster Truck Freestyle" loading="lazy">
+          </a>
+        </div>
+      </article>
+    </div>
   </div>
 
   <div class="group" data-g="done">
     <h3 class="gh">Приложения · Flutter <span>2</span></h3>
     <div class="stops">
       <article class="stop">
-        <h4><a href="maps.html">Maps</a> <span class="tag">готов · обновляется</span></h4>
+        <h4><a href="maps.html">Maps</a> <span class="tag">готов</span></h4>
         <p>Приложение карт на Flutter: GPS в реальном времени, поиск рядом, маршруты А → Б, пять слоёв карты и оффлайн-кэш тайлов.</p>
         <ul class="chips"><li>Flutter</li><li>Dart</li><li>flutter_map</li><li>flutter_map_cache</li><li>geolocator</li><li>Riverpod</li><li>OpenStreetMap</li><li>OSRM</li><li>Overpass API</li><li>Photon</li></ul>
         <a class="more" href="maps.html">Читать подробнее</a> · <a class="more" href="https://github.com/helltrilla/maps">Код на GitHub</a>
       </article>
       <article class="stop">
-        <h4><a href="todo.html">Todo</a> <span class="tag">готов · v2.0.1 · обновляется</span></h4>
+        <h4><a href="todo.html">Todo</a> <span class="tag">готов</span></h4>
         <p>Executive-таск-менеджер на Flutter: AI Daily Digest (Gemini 2.0 Flash), Матрица Эйзенхауэра 2x2 с Drag-and-Drop, Siri шорткаты, виджеты iOS 17, Offline-First синк с Supabase и DSP аудио-студия.</p>
         <ul class="chips"><li>Flutter</li><li>Clean Architecture</li><li>Gemini 2.0 Flash</li><li>Supabase</li><li>WidgetKit</li><li>101 Tests</li></ul>
         <a class="more" href="todo.html">Читать подробнее</a> · <a class="more" href="https://github.com/helltrilla/todo">Код на GitHub</a>
-      </article>
-    </div>
-  </div>
-
-  <div class="group" data-g="games">
-    <h3 class="gh">Игры · WebGL / Three.js <span>6</span></h3>
-    <div class="stops">
-      <article class="stop">
-        <div class="game-grid">
-          <div>
-            <div class="game-head">
-              <img class="game-icon" src="https://static.playgama.com/p-img/pg/icon/8afde8c9d6ed4807abd71275c5d2014b?width=218" alt="Coins Table иконка" width="56" height="56" loading="lazy">
-              <div>
-                <h4><a href="coins-table.html">Coins Table</a> <span class="tag">каталог Playgama · v1.7.5 · ★ 4.1</span></h4>
-                <p>3D Idle-кликер на Three.js: 14 тиров скульптурных монет (до Astral и Celestial), кузница слияния 5-в-1 (Coin Fusion Forge), миньоны и Титаны с молотами, 8 столов и древо Rebirth из 33 талантов.</p>
-              </div>
-            </div>
-            <ul class="chips"><li>Three.js</li><li>Blender</li><li>Playgama Catalog</li><li>14 тиров монет</li><li>Coin Fusion 5-to-1</li><li>33 Rebirth Talents</li></ul>
-            <div class="game-actions">
-              <a class="play-btn" href="https://playgama.com/game/coins-table" target="_blank" rel="noopener noreferrer">▶ Играть на Playgama</a>
-              <a class="more" href="coins-table.html">Читать подробнее</a>
-              <a class="more" href="https://helltrilla.itch.io/coins-table" target="_blank" rel="noopener noreferrer">itch.io ↗</a>
-            </div>
-          </div>
-          <a class="game-cover-wrap" href="https://playgama.com/game/coins-table" target="_blank" rel="noopener noreferrer" aria-label="Играть в Coins Table">
-            <img class="game-cover" src="https://static.playgama.com/p-img/pg/preview/5f439c2d4fc74bfb83a3400ce2c70fd9?width=1200" alt="Превью Coins Table" loading="lazy">
-          </a>
-        </div>
-      </article>
-
-      <article class="stop">
-        <div class="game-grid">
-          <div>
-            <div class="game-head">
-              <img class="game-icon" src="https://static.playgama.com/p-img/pg/icon/c67a8dc4af2c427c912cb325fbd6056c?width=218" alt="Parking Simulator иконка" width="56" height="56" loading="lazy">
-              <div>
-                <h4><a href="parking-simulator.html">Parking Simulator</a> <span class="tag">релиз · v1.0.30 · Playgama</span></h4>
-                <p>3D-головоломка про трафик: 300 уровней, спецтранспорт Полиции и Скорой с таймером сирены 15с, бесконечный режим Endless Conveyor с проверкой решаемости, Hardcore Speedrun и 5 3D-локаций.</p>
-              </div>
-            </div>
-            <ul class="chips"><li>Three.js</li><li>Blender (.glb)</li><li>300 уровней</li><li>Endless Conveyor</li><li>Hardcore Speedrun</li><li>Leaderboards</li></ul>
-            <div class="game-actions">
-              <a class="play-btn" href="https://playgama.ai/play/6ogffafjtf3ih5" target="_blank" rel="noopener noreferrer">▶ Играть на Playgama</a>
-              <a class="more" href="parking-simulator.html">Читать подробнее</a>
-            </div>
-          </div>
-          <a class="game-cover-wrap" href="https://playgama.ai/play/6ogffafjtf3ih5" target="_blank" rel="noopener noreferrer" aria-label="Играть в Parking Simulator">
-            <img class="game-cover" src="https://static.playgama.com/p-img/pg/preview/9639a4b1df864199a9bab06056d98396_og.jpg" alt="Превью Parking Simulator" loading="lazy">
-          </a>
-        </div>
-      </article>
-
-      <article class="stop">
-        <div class="game-grid">
-          <div>
-            <div class="game-head">
-              <img class="game-icon" src="https://static.playgama.com/p-img/pg/icon/1b242ab2144448bda480ce37324b61bd?width=218" alt="Spectra Drift иконка" width="56" height="56" loading="lazy">
-              <div>
-                <h4><a href="spectra-drift.html">Spectra Drift</a> <span class="tag">релиз · v1.2.0 · Playgama</span></h4>
-                <p>Аркадный 3D дрифт-симулятор: 11 трасс (Tokyo Shuto Wangan, Ebisu Minami, Monaco, Akagi Touge, Санкт-Петербург и др.) с 70+ маршрутами, 17 машин из Blender (T1–T5), обвесы Pro-Drift и пространственный 3D-звук моторов.</p>
-              </div>
-            </div>
-            <ul class="chips"><li>Three.js</li><li>3D Drift Physics</li><li>11 трасс · 70+ маршрутов</li><li>17 авто (Blender)</li><li>Spatial 3D Audio</li><li>Leaderboards</li></ul>
-            <div class="game-actions">
-              <a class="play-btn" href="https://playgama.ai/play/6vog5sxyai5uui" target="_blank" rel="noopener noreferrer">▶ Играть на Playgama</a>
-              <a class="more" href="spectra-drift.html">Читать подробнее</a>
-            </div>
-          </div>
-          <a class="game-cover-wrap" href="https://playgama.ai/play/6vog5sxyai5uui" target="_blank" rel="noopener noreferrer" aria-label="Играть в Spectra Drift">
-            <img class="game-cover" src="https://static.playgama.com/p-img/pg/preview/7d21a6ea4c934899bcb4680e6b2ac0a2_og.jpg" alt="Превью Spectra Drift" loading="lazy">
-          </a>
-        </div>
-      </article>
-
-      <article class="stop">
-        <div class="game-grid">
-          <div>
-            <div class="game-head">
-              <img class="game-icon" src="https://static.playgama.com/p-img/pg/icon/b4eedab519b94bfd9409ea3082e40a9b?width=218" alt="Dune Climber иконка" width="56" height="56" loading="lazy">
-              <div>
-                <h4><a href="dune-climber.html">Dune Climber</a> <span class="tag">релиз · v1.20.2 · Playgama</span></h4>
-                <p>2.5D физическая гонка по бездорожью: 12 машин с пружинной подвеской, 10 этапов (от шоссе до Луны, Марса и Вулкана), покрасочная мастерская, комбо приземлений x2–x5, 20 уровней тюнинга и гонка с Призраком (Ghost).</p>
-              </div>
-            </div>
-            <ul class="chips"><li>2.5D Physics</li><li>12 авто · 10 трасс</li><li>Paint Shop</li><li>Ghost Racing</li><li>6 языков</li><li>Playgama Bridge v2</li></ul>
-            <div class="game-actions">
-              <a class="play-btn" href="https://playgama.ai/play/va4dfaa6a6z2cj" target="_blank" rel="noopener noreferrer">▶ Играть на Playgama</a>
-              <a class="more" href="dune-climber.html">Читать подробнее</a>
-            </div>
-          </div>
-          <a class="game-cover-wrap" href="https://playgama.ai/play/va4dfaa6a6z2cj" target="_blank" rel="noopener noreferrer" aria-label="Играть в Dune Climber">
-            <img class="game-cover" src="https://static.playgama.com/p-img/pg/preview/ec7d8f5f1dd946ec902b968e6211a1bb_og.jpg" alt="Превью Dune Climber" loading="lazy">
-          </a>
-        </div>
-      </article>
-
-      <article class="stop">
-        <div class="game-grid">
-          <div>
-            <div class="game-head">
-              <img class="game-icon" src="https://static.playgama.com/p-img/pg/icon/480742eaca594cd68d5a2447dfa0f6fd?width=218" alt="KAIJU.io иконка" width="56" height="56" loading="lazy">
-              <div>
-                <h4><a href="kaiju-io.html">KAIJU.io: City Rampage</a> <span class="tag">релиз · v1.3.1 · Playgama</span></h4>
-                <p>3D экшен-арена гигантских кайдзю для соло и кооп-комнат (Squad 3–6 игроков): разрушаемый мегаполис, 4 монстра из Blender, метание небоскрёбов в мехов PPC Jaeger, рейд-босс Abyss-Titan и эволюция CAT I–V.</p>
-              </div>
-            </div>
-            <ul class="chips"><li>Three.js</li><li>Multiplayer Squad (3–6P)</li><li>Destructible City</li><li>Blender Models</li><li>Boss Raid</li><li>Leaderboards</li></ul>
-            <div class="game-actions">
-              <a class="play-btn" href="https://playgama.ai/play/ebtm7ex62suewk" target="_blank" rel="noopener noreferrer">▶ Играть на Playgama</a>
-              <a class="more" href="kaiju-io.html">Читать подробнее</a>
-            </div>
-          </div>
-          <a class="game-cover-wrap" href="https://playgama.ai/play/ebtm7ex62suewk" target="_blank" rel="noopener noreferrer" aria-label="Играть в KAIJU.io: City Rampage">
-            <img class="game-cover" src="https://static.playgama.com/p-img/pg/preview/684e0221a71246e797e13c1a28f76f2c_og.jpg" alt="Превью KAIJU.io: City Rampage" loading="lazy">
-          </a>
-        </div>
-      </article>
-
-      <article class="stop">
-        <div class="game-grid">
-          <div>
-            <div class="game-head">
-              <img class="game-icon" src="https://static.playgama.com/p-img/pg/icon/be54f49577ea4f46b7a1d896b55a4395?width=218" alt="MASKBORN иконка" width="56" height="56" loading="lazy">
-              <div>
-                <h4><a href="maskborn.html">MASKBORN: Night Hunt</a> <span class="tag">релиз · Playgama</span></h4>
-                <p>Action-roguelike в духе тёмного аниме и городского фэнтези: живое оружие-органы (Crimson Wings, Veil Tentacles), механика голода и пожирания врагов, 15-этажная башня в 10 главах, синтез экипировки 5-в-1 и 3-фазные боссы.</p>
-              </div>
-            </div>
-            <ul class="chips"><li>Action Roguelike</li><li>10 глав · 15 этажей</li><li>5-of-a-kind Synthesis</li><li>3-Phase Bosses</li><li>Blood Bank Talents</li></ul>
-            <div class="game-actions">
-              <a class="play-btn" href="https://playgama.ai/play/kuboycepzslowy" target="_blank" rel="noopener noreferrer">▶ Играть на Playgama</a>
-              <a class="more" href="maskborn.html">Читать подробнее</a>
-            </div>
-          </div>
-          <a class="game-cover-wrap" href="https://playgama.ai/play/kuboycepzslowy" target="_blank" rel="noopener noreferrer" aria-label="Играть в MASKBORN: Night Hunt">
-            <img class="game-cover" src="https://static.playgama.com/p-img/pg/preview/535cb343091248559d2e6faf7e7bc3cf_og.jpg" alt="Превью MASKBORN: Night Hunt" loading="lazy">
-          </a>
-        </div>
-      </article>
-    </div>
-  </div>
-
-  <div class="group" data-g="dev">
-    <h3 class="gh">В разработке <span>1</span></h3>
-    <div class="stops">
-      <article class="stop">
-        <h4>AI-Ассистент <span class="tag">в разработке</span></h4>
-        <p>Чат-бот на базе API OpenAI/Gemini/Claude с генерацией картинок. Поддержка Markdown, потоковая передача данных (Stream) и скачивание файлов.</p>
-        <ul class="chips"><li>Flutter</li><li>Dart</li><li>REST API</li><li>Streams</li><li>Markdown</li></ul>
-      </article>
-    </div>
-  </div>
-
-  <div class="group" data-g="plan">
-    <h3 class="gh">В планах <span>5</span></h3>
-    <div class="stops">
-      <article class="stop plan">
-        <h4>Трекер расходов <span class="tag">в планах</span></h4>
-        <p>Финансовый дашборд с доходами/расходами, фильтрацией, кастомными графиками (fl_chart) и сканером чеков. Работа с локальной БД.</p>
-        <ul class="chips"><li>Flutter</li><li>Isar / Hive</li><li>fl_chart</li></ul>
-      </article>
-      <article class="stop plan">
-        <h4>Мессенджер <span class="tag">в планах</span></h4>
-        <p>Чаты в реальном времени, статусы (онлайн/печатает), отправка фото с камеры, пуш-уведомления и локальное кэширование.</p>
-        <ul class="chips"><li>Flutter</li><li>Supabase / Firebase</li><li>WebSockets</li><li>Camera</li></ul>
-      </article>
-      <article class="stop plan">
-        <h4>Умный дом <span class="tag">в планах</span></h4>
-        <p>Smart Home Dashboard для управления светом и температурой. Адаптивная верстка, анимации Lottie/Rive и кастомные элементы через CustomPainter.</p>
-        <ul class="chips"><li>Flutter</li><li>CustomPainter</li><li>Lottie/Rive</li></ul>
-      </article>
-      <article class="stop plan">
-        <h4>Фитнес-приложение <span class="tag">в планах</span></h4>
-        <p>Workout Tracker с программами тренировок, фоновым секундомером, шагомером на базе датчиков устройства и блокировкой экрана (WakeLock).</p>
-        <ul class="chips"><li>Flutter</li><li>Sensors</li><li>WakeLock</li></ul>
-      </article>
-      <article class="stop plan">
-        <h4>E-commerce App <span class="tag">в планах</span></h4>
-        <p>Магазин с использованием FakeStoreAPI или DummyJSON.</p>
-        <ul class="chips"><li>Flutter</li><li>REST API</li></ul>
       </article>
     </div>
   </div>
