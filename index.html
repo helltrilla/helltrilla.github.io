@@ -112,6 +112,9 @@ section{padding:72px 0}
 .play-btn{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:9px 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;font-size:15px;text-decoration:none;transition:transform .15s,opacity .15s}
 .play-btn:hover{transform:translateY(-2px);opacity:.9}
 .game-actions a.more{margin-top:0}
+.radar-badge{position:relative;z-index:1;display:inline-block;margin-top:16px;border-radius:12px;transition:transform .15s}
+.radar-badge:hover{transform:translateY(-2px)}
+.radar-badge img{display:block;width:200px;height:48px}
 .group{margin-bottom:48px}
 .group[hidden]{display:none}
 .gh{font:700 16px var(--d);margin-bottom:20px;display:flex;gap:10px;align-items:center}
@@ -120,7 +123,7 @@ section{padding:72px 0}
 .cta{padding:72px 0 96px}
 .cta a{font:700 clamp(26px,5.5vw,56px)/1.15 var(--d);text-decoration-thickness:4px;text-decoration-color:var(--route);text-underline-offset:8px}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:15px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-@media(prefers-reduced-motion:reduce){.route.draw{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}.btn:hover,.play-btn:hover,.plat-btn:hover,.game-cover-wrap:hover .game-cover,.spot-cover:hover img{transform:none}}
+@media(prefers-reduced-motion:reduce){.route.draw{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}.btn:hover,.play-btn:hover,.plat-btn:hover,.radar-badge:hover,.game-cover-wrap:hover .game-cover,.spot-cover:hover img{transform:none}}
 @media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:28px}.hero{padding:28px 0 60px}.spot{max-width:440px}}
 @media(max-width:720px){.game-grid{grid-template-columns:1fr;gap:16px}}
 @media(max-width:560px){.stops{padding-left:34px}.stop:before{left:-32px}.stop{padding:22px}.game-icon{width:48px;height:48px;border-radius:12px}.spot{padding:16px}}
@@ -221,6 +224,12 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-si
             <img class="game-cover" src="https://static.playgama.com/p-img/pg/preview/53ac944083114d70b905f6da36d41174_og.jpg" alt="Превью Monster Truck Freestyle" loading="lazy">
           </a>
         </div>
+        <a class="radar-badge" href="https://playablesradar.com/game/monster-truck-freestyle" target="_blank" rel="noopener noreferrer" aria-label="Monster Truck Freestyle on YouTube Playables — Playables Radar">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="https://playablesradar.com/badge/plays-dark/monster-truck-freestyle.svg">
+            <img src="https://playablesradar.com/badge/plays/monster-truck-freestyle.svg" alt="Monster Truck Freestyle on YouTube Playables — Playables Radar" width="200" height="48" loading="lazy">
+          </picture>
+        </a>
       </article>
     </div>
   </div>

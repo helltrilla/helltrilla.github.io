@@ -43,6 +43,9 @@ h3{font:700 17px var(--d);margin-bottom:10px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-top:36px}
 .facts div{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--card)}
 .facts b{display:block;font:500 13px var(--b);color:var(--mute);margin-bottom:2px}
+.radar-badge{display:inline-block;margin-top:16px;border-radius:12px;transition:transform .15s}
+.radar-badge:hover{transform:translateY(-2px)}
+.radar-badge img{display:block;width:200px;height:48px}
 .banner{position:relative;display:block;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--card);aspect-ratio:16/9}
 .banner img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
 .banner:hover img{transform:scale(1.02)}
@@ -72,7 +75,7 @@ h3{font:700 17px var(--d);margin-bottom:10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
 .chips li{font-size:15px;font-weight:500;padding:7px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
 footer{margin-top:80px;border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mute);font-size:15px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-@media(prefers-reduced-motion:reduce){.btn:hover,.plat:hover,.rank-card:hover,.banner:hover img{transform:none}}
+@media(prefers-reduced-motion:reduce){.btn:hover,.plat:hover,.rank-card:hover,.radar-badge:hover,.banner:hover img{transform:none}}
 @media(max-width:560px){.banner-overlay{padding:18px}.title-icon{width:60px;height:60px;border-radius:16px}}
 </style>
 </head>
@@ -98,6 +101,12 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:28px 0 40px;colo
   <div><b>Сессии (30 дней)</b>20 572 · сред. 6 мин 36 сек</div>
   <div><b>Лидерборд</b>8 157 игроков (World Finals)</div>
 </div>
+<a class="radar-badge" href="https://playablesradar.com/game/monster-truck-freestyle" target="_blank" rel="noopener noreferrer" aria-label="Monster Truck Freestyle on YouTube Playables — Playables Radar">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://playablesradar.com/badge/plays-dark/monster-truck-freestyle.svg">
+    <img src="https://playablesradar.com/badge/plays/monster-truck-freestyle.svg" alt="Monster Truck Freestyle on YouTube Playables — Playables Radar" width="200" height="48">
+  </picture>
+</a>
 
 <h2>Где играть</h2>
 <div class="platforms">
